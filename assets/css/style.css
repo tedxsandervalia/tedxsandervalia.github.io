@@ -646,3 +646,35 @@ body{background:#0a0a0a;color:#f1f1f1}
  .logo-strip img{height:40px}
 }
 
+
+/* ==========================================================================
+   Édition 2027 : teaser (thème masqué) et page Billetterie
+   ========================================================================== */
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hero--teaser .hero__media img{filter:brightness(.55) grayscale(.3)}
+.teaser-theme{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin:0 0 24px}
+.teaser-theme__label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.teaser-theme__mask{position:relative;display:inline-block;width:clamp(170px,30vw,300px);height:34px;border-radius:3px;background:var(--red);overflow:hidden}
+.teaser-theme__mask::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:teaserShine 3.2s var(--ease) infinite}
+@keyframes teaserShine{60%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.teaser-theme__mask::after{animation:none}.hero__media img{animation:none}}
+
+/* Page Billetterie */
+.ticket-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+.ticket-fact__icon{display:flex;align-items:center;justify-content:center;width:clamp(84px,16vw,120px);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;border:3px solid var(--red);color:#fff}
+.ticket-fact__icon svg{width:40%;height:40%}
+.ticket-fact h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#a9a9a9;margin:0 0 6px;font-weight:700}
+.ticket-fact p{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:#fff;margin:0}
+.ticket-box{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px);border:1px solid #232323;border-radius:var(--radius);background:#141414;text-align:center}
+.ticket-box h2{font-size:clamp(26px,4vw,40px);text-transform:uppercase;letter-spacing:-.03em;line-height:.96}
+.ticket-box p{color:#a9a9a9;font-size:17px}
+.ticket-box .btn-row{justify-content:center;margin-top:24px}
+.ticket-status{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.ticket-status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(230,43,30,.6);animation:ticketPulse 2s infinite}
+@keyframes ticketPulse{70%{box-shadow:0 0 0 10px rgba(230,43,30,0)}100%{box-shadow:0 0 0 0 rgba(230,43,30,0)}}
+@media (prefers-reduced-motion:reduce){.ticket-status::before{animation:none}}
+@media (max-width:700px){
+ .ticket-facts{grid-template-columns:1fr;gap:28px}
+ .ticket-box .btn-row{flex-direction:column;align-items:stretch}
+ .teaser-theme__mask{height:28px}
+}
