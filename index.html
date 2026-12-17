@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8c2e2027">
+  <link rel="stylesheet" href="assets/css/style.css?v=9d3f2027">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -42,20 +42,22 @@
     <!-- HERO : teaser de la 5e édition (le thème reste secret jusqu'à l'annonce officielle) -->
     <section class="hero hero--teaser">
       <div class="hero__media">
-        <img src="assets/img/hero-scene.jpg" alt="Les lettres TEDx Sandervalia sur la scène, dans la pénombre" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/tapis-rouge-mobile.jpg">
+          <img src="assets/img/tapis-rouge.jpg" alt="Le cercle rouge de la scène, vide, éclairé par un projecteur dans le noir" width="1600" height="1067" fetchpriority="high">
+        </picture>
       </div>
       <div class="container hero__content">
         <span class="eyebrow">5<sup>e</sup> édition · 2027</span>
-        <h1>Le rideau est <em>encore baissé.</em></h1>
+        <h1>Le cercle rouge attend <em>sa prochaine voix.</em></h1>
         <p class="teaser-theme">
           <span class="teaser-theme__label">Thème 2027</span>
           <span class="teaser-theme__mask" aria-hidden="true"></span>
           <span class="visually-hidden">Le thème sera dévoilé prochainement.</span>
         </p>
-        <p class="hero__lead">Après quatre éditions et des dizaines d'idées partagées à Conakry, TEDxSandervalia revient en 2027. Le thème, les speakers, la date et le lieu seront révélés un à un. Restez à l'écoute.</p>
         <div class="btn-row">
           <a class="btn btn--red" href="billetterie.html">Billetterie</a>
-          <a class="btn btn--ghost" href="edition-2026.html">Revivre l'édition 2026</a>
+          <a class="btn btn--ghost" href="edition-2026.html">Revivre 2026</a>
         </div>
       </div>
     </section>
@@ -66,7 +68,7 @@
         <div class="announce__num" aria-hidden="true">5<sup>e</sup></div>
         <div>
           <h2>Les billets arrivent bientôt</h2>
-          <p>La billetterie de la 5<sup>e</sup> édition ouvrira ici même. Les places sont limitées : soyez parmi les premiers informés.</p>
+          <p>Les places sont limitées.</p>
         </div>
         <a class="btn btn--ghost" href="billetterie.html">Voir la billetterie</a>
       </div>
@@ -78,8 +80,7 @@
         <div class="reveal">
           <span class="eyebrow">Pourquoi TEDxSandervalia ?</span>
           <h2>Des idées qui méritent d'être partagées, nées en Guinée.</h2>
-          <p>Avec l'ambition de diffuser des idées qui changent le monde, TED a créé le programme TEDx : des événements locaux, organisés de façon indépendante, qui réunissent des personnes autour d'une expérience de type TED.</p>
-          <p>TEDxSandervalia est l'un d'eux. Depuis 2022, il offre à Conakry une scène où des femmes et des hommes aux parcours différents partagent une idée, une expérience, une conviction — en 18 minutes maximum.</p>
+          <p>Depuis 2022, une scène à Conakry où des femmes et des hommes partagent une idée, une expérience, une conviction, en 18 minutes maximum.</p>
           <a class="link-arrow" href="a-propos.html">Découvrir notre histoire</a>
         </div>
         <div class="split__media reveal">
@@ -199,7 +200,7 @@
         <div class="reveal">
           <span class="eyebrow">Nos vidéos</span>
           <h2>Les talks 2026 sont en ligne.</h2>
-          <p>Chaque talk est filmé puis publié sur la chaîne YouTube officielle TEDx Talks, pour que les idées partagées à Conakry voyagent bien au-delà de la salle.</p>
+          <p>Chaque talk est publié sur la chaîne officielle TEDx Talks.</p>
           <div class="btn-row">
             <a class="btn btn--red" href="edition-2026.html#videos">Voir les 5 talks</a>
             <a class="btn btn--dark" href="https://www.youtube.com/@TEDx" target="_blank" rel="noopener">Chaîne TEDx Talks</a>
@@ -219,37 +220,29 @@
         <div class="section__head reveal">
           <span class="eyebrow">S'engager</span>
           <h2>Faites partie de l'aventure</h2>
-          <p>TEDxSandervalia est porté par des Guinéens de l'intérieur et de la diaspora. Il existe plusieurs façons de nous rejoindre.</p>
+          
         </div>
         <div class="cards">
           <article class="card reveal">
             <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
             <h3>Proposer un speaker</h3>
-            <p>Vous connaissez une personne dont l'idée mérite d'être entendue ? Proposez-la pour la 5<sup>e</sup> édition.</p>
+            <p>Une idée qui mérite d'être entendue ?</p>
             <a class="link-arrow" href="contact.html#speaker">Proposer</a>
           </article>
           <article class="card reveal">
             <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.6 12 21 12 21z"/></svg>
             <h3>Devenir partenaire</h3>
-            <p>Associez votre image à une communauté convaincue que les idées ont le pouvoir de changer le monde.</p>
+            <p>Soutenez la 5<sup>e</sup> édition.</p>
             <a class="link-arrow" href="contact.html#partenaire">Nous contacter</a>
           </article>
           <article class="card reveal">
             <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>
             <h3>Devenir bénévole</h3>
-            <p>Chaque édition prend vie grâce à une équipe de bénévoles. Développez de nouvelles compétences et rencontrez des personnes inspirantes.</p>
+            <p>Rejoignez l'équipe qui fait vivre l'événement.</p>
             <a class="link-arrow" href="contact.html#benevole">Rejoindre l'équipe</a>
           </article>
         </div>
       </div>
-    </section>
-
-    <!-- CITATION -->
-    <section class="section">
-      <figure class="container quote reveal">
-        <blockquote>Être révolté du possible, c'est refuser de considérer que le monde tel qu'il est aujourd'hui est le seul monde possible.</blockquote>
-        <figcaption>Discours d'ouverture de TEDxSandervalia 2026</figcaption>
-      </figure>
     </section>
 
     <!-- PARTENAIRES -->
@@ -271,16 +264,6 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section section--red cta">
-      <div class="container">
-        <h2>Et si le possible était plus grand que ce que nous imaginons ?</h2>
-        <p>Écrivez-nous pour proposer un talk, soutenir l'événement ou simplement être tenu informé de la 5<sup>e</sup> édition.</p>
-        <div class="btn-row">
-          <a class="btn btn--ghost" href="contact.html">Nous écrire</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
