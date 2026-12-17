@@ -353,6 +353,13 @@ p { margin: 0 0 1em; }
 .video p { margin: 0; font-size: 15px; color: var(--grey-700); }
 .section--dark .video p { color: #c9c9c9; }
 .video__more { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--grey-500); }
+.videos--row { grid-template-columns: repeat(4, 1fr); gap: 28px 20px; }
+@media (max-width: 1000px) { .videos--row { grid-template-columns: repeat(2, 1fr); } }
+.videos--row .yt__play { width: 54px; height: 54px; }
+.videos--row .yt__play svg { width: 24px; height: 24px; }
+.videos--row .video h3 { font-size: 17px; margin-top: 12px; }
+.videos--row .video p { font-size: 14px; line-height: 1.45; }
+.talk-videos { min-width: 0; margin-top: calc(32px - clamp(48px, 7vw, 96px)); } /* rapproche les vidéos de leur édition */
 
 /* Citation */
 .quote { max-width: 900px; margin: 0 auto; text-align: center; }
@@ -564,6 +571,14 @@ p { margin: 0 0 1em; }
   .editions { grid-auto-columns: 82%; }
   .speakers:not(.speakers--4)::-webkit-scrollbar, .editions::-webkit-scrollbar { display: none; }
   .speakers:not(.speakers--4) > *, .editions > * { scroll-snap-align: start; }
+  .videos--row {
+    grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 80%; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 14px;
+    scroll-padding: 0 var(--gutter); scrollbar-width: none;
+  }
+  .videos--row::-webkit-scrollbar { display: none; }
+  .videos--row > * { scroll-snap-align: start; }
   .speakers--4 { gap: 16px; }
   .speaker h3 { font-size: 19px; margin-top: 12px; }
   .speaker__photo::after { transform: scaleX(.25); } /* trait rouge visible sans survol */
