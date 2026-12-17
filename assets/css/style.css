@@ -712,3 +712,13 @@ body{background:#0a0a0a;color:#f1f1f1}
  .hero--teaser h1{font-size:clamp(34px,10vw,44px)}
  .hero--teaser .hero__media::after{background:linear-gradient(180deg,rgba(10,10,10,0) 75%,#0a0a0a 100%)}
 }
+
+/* Thème 2027 dévoilé */
+.theme-pill{display:inline-flex;align-items:center;min-height:40px;padding:6px 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:clamp(18px,2vw,22px);text-decoration:none;box-shadow:0 6px 18px rgba(230,43,30,.35)}
+.theme-pill:hover{background:var(--red-dark)}
+.theme-2027__inner{max-width:680px;margin:0 auto;text-align:center}
+.theme-2027 h2{font-size:clamp(48px,9vw,112px);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.2em;text-transform:none}
+.theme-2027__lead{font-size:clamp(19px,2.2vw,24px);font-weight:600;color:var(--red)!important;margin:0 auto 1.6em}
+.theme-2027 p{color:#bdbdbd;font-size:17.5px;line-height:1.8;max-width:56ch;margin-left:auto;margin-right:auto}
+.theme-2027 .eyebrow::before{display:inline-block}
+.theme-2027{scroll-margin-top:var(--header-h)}.theme-2027 .eyebrow{text-transform:none;letter-spacing:.01em;font-size:15px}
