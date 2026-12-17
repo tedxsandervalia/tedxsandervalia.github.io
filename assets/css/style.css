@@ -459,3 +459,130 @@ p { margin: 0 0 1em; }
 /* Affiche officielle à la place de la photo d'édition : affichée entière, sans recadrage */
 .split__media--poster { display: flex; justify-content: center; }
 .split__media--poster img { width: auto; max-width: 100%; height: auto; max-height: 620px; aspect-ratio: auto; object-fit: contain; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+
+/* ==========================================================================
+   Finitions visuelles (déc. 2026) — pensées d'abord pour le smartphone.
+   Uniquement du CSS : aucune image, police ni script ajouté.
+   ========================================================================== */
+
+/* Trait rouge devant les sur-titres, signature visuelle TEDx */
+.eyebrow::before {
+  content: ""; display: inline-block; width: 22px; height: 3px; margin-right: 10px;
+  background: currentColor; vertical-align: middle; position: relative; top: -2px;
+}
+.hero .eyebrow::before { display: none; }
+
+/* Boutons : zones tactiles confortables, mêmes hauteurs partout */
+.btn { min-height: 48px; justify-content: center; letter-spacing: .01em; }
+.btn--red { box-shadow: 0 6px 18px rgba(230, 43, 30, .28); }
+.btn--red:hover { box-shadow: 0 8px 24px rgba(230, 43, 30, .38); }
+.section--red .btn--ghost, .hero .btn--ghost { background: rgba(255,255,255,.04); }
+.split .btn-row { margin-top: 8px; }
+
+/* Titres : légère compression des gros titres, plus « affiche » */
+.section__head h2, .split h2, .cta h2 { text-wrap: balance; }
+.hero h1 { text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.hero h1 em { text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+
+/* Chiffres clés : bandeau noir, chiffres rouges */
+.stats { background: #262626; border: 0; border-radius: var(--radius); overflow: hidden; }
+.stat { background: var(--black); color: var(--white); }
+.stat span { color: #bdbdbd; }
+
+/* Cartes « S'engager » : barre rouge qui s'affiche au survol */
+.card { position: relative; overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--red);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+}
+.card:hover::before, .card:focus-within::before { transform: scaleX(1); }
+
+/* Citation : guillemet plus élégant */
+.quote blockquote::before { font-weight: 900; }
+
+/* Indication « faites glisser » sous les carrousels (mobile uniquement) */
+.swipe-hint { display: none; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--grey-500); }
+.swipe-hint::after { content: "→"; color: var(--red); }
+.section--dark .swipe-hint { color: #8a8a8a; }
+
+/* ---------- Smartphone et petites tablettes ---------- */
+@media (max-width: 960px) {
+  :root { --header-h: 64px; }
+  .brand img { height: 26px; }
+
+  /* Menu plein écran, noir, gros liens blancs */
+  .nav { background: var(--black); gap: 32px; padding: 40px var(--gutter) 48px; }
+  .nav__list { gap: 4px; width: 100%; }
+  .nav__list li { border-bottom: 1px solid #262626; }
+  .nav__list a { display: block; color: var(--white); font-size: 28px; font-weight: 800; padding: 14px 0; letter-spacing: -.02em; }
+  .nav__list a::after { display: none; }
+  .nav__list a[aria-current="page"] { color: var(--red); }
+  .nav .btn { width: 100%; padding: 16px 20px; font-size: 16px; }
+}
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .section { padding: 56px 0; }
+  .section__head { margin-bottom: 28px; }
+  .section__head p, .split p, .prose p, .prose li { font-size: 16.5px; }
+
+  /* Hero : la photo en haut (visible en entier), le texte en dessous sur fond noir */
+  .hero { display: block; min-height: 0 !important; }
+  .hero::before { display: none; }
+  .hero__media { position: relative; z-index: 0; aspect-ratio: 3 / 2; }
+  .hero__media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(11,11,11,.7) 80%, var(--black) 100%);
+  }
+  .hero__content { position: relative; z-index: 1; margin-top: -44px; padding-top: 0; padding-bottom: 44px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 52px); margin-bottom: .4em; }
+  .hero--page h1 { font-size: clamp(34px, 10vw, 46px); }
+  .hero__lead { font-size: 17px; margin-bottom: 24px; }
+  .hero__meta { flex-direction: column; gap: 10px; margin-bottom: 8px; }
+  .hero .btn-row, .announce .btn, .cta .btn-row { flex-direction: column; align-items: stretch; }
+  .hero .btn, .announce .btn, .cta .btn { width: 100%; }
+  .split .btn-row .btn { flex: 1 1 auto; }
+
+  /* Bandeau 5e édition plus compact */
+  .announce { gap: 8px; }
+  .announce__num { font-size: 88px; }
+  .announce .btn { margin-top: 16px; }
+
+  /* Chiffres clés compacts */
+  .stat { padding: 22px 18px; }
+  .stat strong { font-size: 44px; }
+  .stat span { font-size: 14px; margin-top: 6px; }
+
+  /* Speakers et éditions : carrousel horizontal à faire glisser du doigt */
+  .speakers:not(.speakers--4), .editions {
+    display: grid; grid-auto-flow: column; grid-template-columns: none;
+    grid-auto-columns: 72%; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 14px;
+    scroll-padding: 0 var(--gutter); scrollbar-width: none;
+  }
+  .editions { grid-auto-columns: 82%; }
+  .speakers:not(.speakers--4)::-webkit-scrollbar, .editions::-webkit-scrollbar { display: none; }
+  .speakers:not(.speakers--4) > *, .editions > * { scroll-snap-align: start; }
+  .speakers--4 { gap: 16px; }
+  .speaker h3 { font-size: 19px; margin-top: 12px; }
+  .speaker__photo::after { transform: scaleX(.25); } /* trait rouge visible sans survol */
+  .swipe-hint { display: flex; }
+
+  /* Cartes plus serrées */
+  .card { padding: 24px; }
+  .card h3 { font-size: 20px; }
+
+  /* Logos partenaires en grille 2 × 2 */
+  .logo-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; justify-items: center; }
+  .logo-strip img { height: 46px; }
+
+  /* Citation */
+  .quote blockquote { font-size: 23px; }
+
+  /* Pied de page : deux colonnes de liens */
+  .site-footer { padding-top: 56px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .footer-about { grid-column: 1 / -1; }
+  .footer-legal { margin-top: 40px; }
+}
