@@ -359,7 +359,7 @@ p { margin: 0 0 1em; }
 .videos--row .yt__play svg { width: 24px; height: 24px; }
 .videos--row .video h3 { font-size: 17px; margin-top: 12px; }
 .videos--row .video p { font-size: 14px; line-height: 1.45; }
-.talk-videos { min-width: 0; margin-top: calc(32px - clamp(48px, 7vw, 96px)); } /* rapproche les vidéos de leur édition */
+.talk-videos { min-width: 0; margin-top: calc(32px - clamp(48px, 7vw, 96px)); } /* rapproche les vidéos de leur édition (gap du conteneur) */
 
 /* Citation */
 .quote { max-width: 900px; margin: 0 auto; text-align: center; }
@@ -455,13 +455,7 @@ p { margin: 0 0 1em; }
 .talks li strong { display: block; color: var(--ink); font-size: 16px; }
 
 /* Affiches par édition (page Éditions) : vignettes entières, sans recadrage */
-.posters { margin-top: calc(32px - clamp(48px, 7vw, 96px)); } /* rapproche la grille de son édition (gap du conteneur) */
-.posters__title { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey-500); margin: 0 0 14px; }
-.posters__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 160px)); gap: 12px; align-items: start; }
-.posters__grid img { width: 100%; height: auto; max-width: 206px; border-radius: 4px; border: 1px solid var(--grey-200); background: var(--grey-100); }
-.posters__main { margin: 0; }
-.posters__main img { border: 2px solid var(--red); }
-.posters__main figcaption { font-size: 12px; font-weight: 600; color: var(--red); margin-top: 6px; }
+.talk-videos__title { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey-500); margin: 0 0 14px; }
 
 /* Affiche officielle à la place de la photo d'édition : affichée entière, sans recadrage */
 .split__media--poster { display: flex; justify-content: center; }
@@ -484,7 +478,7 @@ p { margin: 0 0 1em; }
 .btn--red { box-shadow: 0 6px 18px rgba(230, 43, 30, .28); }
 .btn--red:hover { box-shadow: 0 8px 24px rgba(230, 43, 30, .38); }
 .section--red .btn--ghost, .hero .btn--ghost { background: rgba(255,255,255,.04); }
-.split .btn-row { margin-top: 8px; }
+.split .btn-row { margin-top: 8px; align-items: center; gap: 12px 24px; }
 
 /* Titres : légère compression des gros titres, plus « affiche » */
 .section__head h2, .split h2, .cta h2 { text-wrap: balance; }
@@ -651,7 +645,6 @@ body{background:#0a0a0a;color:#f1f1f1}
 .form input,.form select,.form textarea{background:#141414;border-color:#2a2a2a;color:#fff}
 .site-footer{border-top:4px solid var(--red);background:#000}
 .prose blockquote{color:#fff}
-.posters__grid img{border-color:#2a2a2a;background:#141414}
 .speaker__photo--empty{background:#1a1a1a}
 @media (max-width:700px){
  .hero__media::after{background:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.75) 78%,#0a0a0a 100%)}
