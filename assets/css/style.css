@@ -734,7 +734,8 @@ sup{text-transform:none}
  .hero-theme__lead{font-size:20px;margin-bottom:28px}
 }
 main p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.hero p,.cta p,.quote p,.stats p,.ticket-facts p,.ticket-box p,.announce p,.btn-row,.card p,.edition p,.talk p,.form p{text-align:inherit;hyphens:manual;-webkit-hyphens:manual}
+main p,main li p,main blockquote,footer p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.cta p,.quote p,.stats p,.ticket-facts p,.ticket-box p,.theme-2027 p,.section__head[style*=center] p{text-align-last:center}
 .theme-2027 p{text-align:justify;text-align-last:center}
 .theme-2027 h2{margin-bottom:.5em}
 main p:has(> strong:only-child){text-align:inherit}
