@@ -722,3 +722,20 @@ body{background:#0a0a0a;color:#f1f1f1}
 .theme-2027 p{color:#bdbdbd;font-size:17.5px;line-height:1.8;max-width:56ch;margin-left:auto;margin-right:auto}
 .theme-2027 .eyebrow::before{display:inline-block}
 .theme-2027{scroll-margin-top:var(--header-h)}.theme-2027 .eyebrow{text-transform:none;letter-spacing:.01em;font-size:15px}
+
+/* Thème en vedette, texte justifié, « e » minuscule (déc. 2026) */
+sup{text-transform:none}
+.hero--teaser h1.hero-theme{font-size:clamp(64px,11vw,150px);font-weight:800;letter-spacing:-.045em;line-height:.95;max-width:none;margin-bottom:.12em}
+.hero-theme__lead{font-size:clamp(20px,2.4vw,28px);font-weight:600;color:#fff;max-width:30ch;margin:0 0 36px;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.hero-theme__lead em{font-style:normal;color:var(--red)}
+.theme-2027 h2{font-size:clamp(34px,5.5vw,64px)}
+@media (max-width:700px){
+ .hero--teaser h1.hero-theme{font-size:clamp(56px,17vw,76px)}
+ .hero-theme__lead{font-size:20px;margin-bottom:28px}
+}
+main p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.hero p,.cta p,.quote p,.stats p,.ticket-facts p,.ticket-box p,.announce p,.btn-row,.card p,.edition p,.talk p,.form p{text-align:inherit;hyphens:manual;-webkit-hyphens:manual}
+.theme-2027 p{text-align:justify;text-align-last:center}
+.theme-2027 h2{margin-bottom:.5em}
+main p:has(> strong:only-child){text-align:inherit}
+.nohyph{hyphens:none;-webkit-hyphens:none}
