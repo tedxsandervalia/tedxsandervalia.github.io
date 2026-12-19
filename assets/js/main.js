@@ -124,6 +124,26 @@
     }, { once: true });
   });
 
+  /* ----- Compte à rebours de l'accueil ----- */
+  var cd = document.querySelector("[data-countdown]");
+  if (cd) {
+    var target = Date.parse(cd.getAttribute("data-countdown"));
+    var els = {};
+    ["j", "h", "m", "s"].forEach(function (u) { els[u] = cd.querySelector('[data-unit="' + u + '"]'); });
+    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+    var timer;
+    var tick = function () {
+      var left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      if (left === 0) { cd.classList.add("is-done"); clearInterval(timer); return; }
+      els.j.textContent = Math.floor(left / 86400);
+      els.h.textContent = pad(Math.floor(left % 86400 / 3600));
+      els.m.textContent = pad(Math.floor(left % 3600 / 60));
+      els.s.textContent = pad(left % 60);
+    };
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
   /* ----- Formulaire de contact : ouvre la messagerie (site statique, sans serveur) ----- */
   var form = document.querySelector("#contact-form");
   if (form) {
