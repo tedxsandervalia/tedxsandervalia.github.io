@@ -740,3 +740,17 @@ main p,main li p,main blockquote,footer p{text-align:justify;hyphens:auto;-webki
 .theme-2027 h2{margin-bottom:.5em}
 main p:has(> strong:only-child){text-align:inherit}
 .nohyph{hyphens:none;-webkit-hyphens:none}
+
+/* Compte à rebours de l'accueil (déc. 2026) */
+.countdown{display:flex;gap:10px;margin:0 0 32px;font-variant-numeric:tabular-nums}
+.countdown__unit{min-width:84px;padding:12px 10px 10px;text-align:center;background:rgba(10,10,10,.55);border:1px solid rgba(255,255,255,.14);border-radius:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.countdown__num{display:block;font-size:clamp(30px,3.2vw,42px);font-weight:800;line-height:1;letter-spacing:-.02em;color:#fff}
+.countdown__unit:first-child .countdown__num{color:var(--red)}
+.countdown__label{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+.countdown.is-done{display:none}
+@media (max-width:700px){
+ .countdown{gap:8px;margin-bottom:26px}
+ .countdown__unit{flex:1 1 0;min-width:0;padding:10px 4px 8px}
+ .countdown__num{font-size:28px}
+ .countdown__label{font-size:10.5px;letter-spacing:.06em}
+}
