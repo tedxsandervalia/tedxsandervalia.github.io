@@ -754,3 +754,4 @@ main p:has(> strong:only-child){text-align:inherit}
  .countdown__num{font-size:28px}
  .countdown__label{font-size:10.5px;letter-spacing:.06em}
 }
+.hero-theme__lead{text-align:left;text-align-last:auto;hyphens:none;-webkit-hyphens:none}
