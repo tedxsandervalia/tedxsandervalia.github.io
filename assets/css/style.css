@@ -741,17 +741,24 @@ main p,main li p,main blockquote,footer p{text-align:justify;hyphens:auto;-webki
 main p:has(> strong:only-child){text-align:inherit}
 .nohyph{hyphens:none;-webkit-hyphens:none}
 
-/* Compte à rebours de l'accueil (déc. 2026) */
-.countdown{display:flex;gap:10px;margin:0 0 32px;font-variant-numeric:tabular-nums}
-.countdown__unit{min-width:84px;padding:12px 10px 10px;text-align:center;background:rgba(10,10,10,.55);border:1px solid rgba(255,255,255,.14);border-radius:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.countdown__num{display:block;font-size:clamp(30px,3.2vw,42px);font-weight:800;line-height:1;letter-spacing:-.02em;color:#fff}
-.countdown__unit:first-child .countdown__num{color:var(--red)}
-.countdown__label{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+/* Compte à rebours de l'accueil : discret, police fine (déc. 2026) */
+.countdown{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-top:30px;font-variant-numeric:tabular-nums;color:#fff}
+.countdown__intro{width:100%;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;margin-bottom:2px}
+.countdown__unit{display:flex;align-items:baseline;gap:5px}
+.countdown__unit+.countdown__unit{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+.countdown__num{font-size:clamp(24px,2.2vw,30px);font-weight:300;line-height:1;letter-spacing:-.01em}
+.countdown__unit:first-of-type .countdown__num{color:var(--red);font-weight:400}
+.countdown__label{font-size:13px;font-weight:500;color:#bdbdbd}
 .countdown.is-done{display:none}
+@media (min-width:1000px){
+ .countdown--coin{position:absolute;right:0;bottom:clamp(48px,9vh,96px);margin:0;justify-content:flex-end;max-width:none}
+ .countdown--coin .countdown__intro{text-align:right}
+ .countdown--coin .countdown__num{font-size:clamp(34px,3vw,44px);font-weight:200}
+ .countdown--coin .countdown__unit:first-of-type .countdown__num{color:#fff;font-weight:300}
+}
 @media (max-width:700px){
- .countdown{gap:8px;margin-bottom:26px}
- .countdown__unit{flex:1 1 0;min-width:0;padding:10px 4px 8px}
- .countdown__num{font-size:28px}
- .countdown__label{font-size:10.5px;letter-spacing:.06em}
+ .countdown{gap:4px 12px;margin-top:24px}
+ .countdown__unit+.countdown__unit{padding-left:12px}
+ .countdown__num{font-size:24px}
 }
 .hero-theme__lead{text-align:left;text-align-last:auto;hyphens:none;-webkit-hyphens:none}
