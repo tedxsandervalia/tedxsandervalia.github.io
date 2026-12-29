@@ -765,11 +765,16 @@ main p:has(> strong:only-child){text-align:inherit}
 
 /* Emblème 2027 : le tissage à losanges (déc. 2026)
    .galon-2027 : bande horizontale, à poser entre deux sections.
-   .theme-2027 : pan de tissu sur la gauche, à partir de 1000px. */
+   .tissu-2027 : tissu, franges et fil rouge ; en haut de la section, puis à gauche dès 1000px. */
 .galon-2027{height:76px;background:#0a0a0a url("../img/tissage-2027-galon.webp") center/auto 100% repeat-x}
+.theme-2027{--tissu:min(44vw,376px);position:relative;overflow:hidden;padding-top:0}
+.tissu-2027{position:relative;height:176px;margin-bottom:56px;background:url("../img/tissage-2027-pan.webp") calc(var(--tissu) - 376px) 0/376px auto repeat-y}
+.tissu-2027::after{content:"";position:absolute;top:0;bottom:0;left:var(--tissu);width:72px;background:url("../img/tissage-2027-franges.webp") 0 0/72px auto repeat-y}
+.tissu-2027__fil{position:absolute;z-index:1;left:var(--tissu);bottom:0;overflow:visible}
 @media (min-width:1000px){
- .theme-2027{background-image:url("../img/tissage-2027-pan.webp");background-repeat:repeat-y;background-size:376px auto;background-position:calc(min(100vw - 780px,376px) - 376px) 0}
- .theme-2027 .container{margin:0;max-width:none;padding-left:min(100vw - 780px,376px)}
+ .theme-2027{--tissu:min(100vw - 860px,376px);padding-top:clamp(80px,12vw,152px)}
+ .tissu-2027{position:absolute;inset:0;height:auto;margin:0}
+ .theme-2027 .container{position:relative;margin:0;max-width:none;padding-left:var(--tissu)}
 }
 /* le galon reste visible en bas du premier écran */
 @media (min-width:701px){.hero--teaser{min-height:calc(100svh - var(--header-h) - 76px)}}
