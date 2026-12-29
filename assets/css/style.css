@@ -751,7 +751,7 @@ main p:has(> strong:only-child){text-align:inherit}
 .countdown__label{font-size:13px;font-weight:500;color:#bdbdbd}
 .countdown.is-done{display:none}
 @media (min-width:1000px){
- .countdown--coin{position:absolute;right:0;bottom:clamp(48px,9vh,96px);margin:0;justify-content:flex-end;max-width:none}
+ .countdown--coin{position:absolute;right:var(--gutter);bottom:clamp(48px,9vh,96px);margin:0;justify-content:flex-end;max-width:none}
  .countdown--coin .countdown__intro{text-align:right}
  .countdown--coin .countdown__num{font-size:clamp(34px,3vw,44px);font-weight:200}
  .countdown--coin .countdown__unit:first-of-type .countdown__num{color:#fff;font-weight:300}
@@ -762,3 +762,25 @@ main p:has(> strong:only-child){text-align:inherit}
  .countdown__num{font-size:24px}
 }
 .hero-theme__lead{text-align:left;text-align-last:auto;hyphens:none;-webkit-hyphens:none}
+
+/* Emblème 2027 : le tissage à losanges (déc. 2026)
+   .galon-2027 : bande horizontale, à poser entre deux sections.
+   .tissu-2027 : tissu, franges et fil rouge ; en haut de la section, puis à gauche dès 1000px. */
+.galon-2027{height:76px;background:#0a0a0a url("../img/tissage-2027-galon.webp") center/auto 100% repeat-x}
+.theme-2027{--tissu:min(44vw,376px);position:relative;overflow:hidden;padding-top:0}
+.tissu-2027{position:relative;height:176px;margin-bottom:56px;background:url("../img/tissage-2027-pan.webp") calc(var(--tissu) - 376px) 0/376px auto repeat-y}
+.tissu-2027::after{content:"";position:absolute;top:0;bottom:0;left:var(--tissu);width:72px;background:url("../img/tissage-2027-franges.webp") 0 0/72px auto repeat-y}
+.tissu-2027__fil{position:absolute;z-index:1;left:var(--tissu);bottom:0;overflow:visible}
+@media (min-width:1000px){
+ .theme-2027{--tissu:min(100vw - 860px,376px);padding-top:clamp(80px,12vw,152px)}
+ .tissu-2027{position:absolute;inset:0;height:auto;margin:0}
+ .theme-2027 .container{position:relative;margin:0;max-width:none;padding-left:var(--tissu)}
+}
+/* le galon reste visible en bas du premier écran */
+@media (min-width:701px){.hero--teaser{min-height:calc(100svh - var(--header-h) - 76px)}}
+@media (max-width:700px){.galon-2027{height:57px}}
+
+/* Billetterie : date, lieu et tarif centrés, sans mots étirés ni coupés */
+.ticket-facts p{text-align:center;text-wrap:balance;hyphens:none;-webkit-hyphens:none}
+/* La photo d'ouverture, zoomée au chargement, ne déborde plus sous le titre */
+.hero__media{overflow:hidden}
