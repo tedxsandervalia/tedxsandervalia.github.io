@@ -784,3 +784,42 @@ main p:has(> strong:only-child){text-align:inherit}
 .ticket-facts p{text-align:center;text-wrap:balance;hyphens:none;-webkit-hyphens:none}
 /* La photo d'ouverture, zoomée au chargement, ne déborde plus sous le titre */
 .hero__media{overflow:hidden}
+
+/* Tissage 2027 sur téléphone : un seul pan de tissu longe l'écran à gauche, du titre
+   jusqu'au thème, où le fil rouge s'en échappe. Le contenu se range à sa droite. */
+@media (max-width:700px){
+ .trame-2027{--tissu:min(22.5vw,120px);--texte:calc(var(--tissu)*1.47);--pan:calc(var(--tissu)*2.136);position:relative;isolation:isolate;background:#0a0a0a}
+ .trame-2027::before,.trame-2027::after{content:"";position:absolute;z-index:1;top:0;bottom:0;pointer-events:none}
+ .trame-2027::before{left:0;width:var(--tissu);background:linear-gradient(#f0e8d6 0 4px,#7d1009 4px 5px,#e62b1e 5px 9px,#7d1009 9px 10px,#e62b1e 10px 14px) 0 100%/100% 14px no-repeat,url("../img/tissage-2027-pan.webp") right 0 top 0/var(--pan) auto repeat-y}
+ .trame-2027::after{left:var(--tissu);width:calc(var(--pan)*9/47);background:url("../img/tissage-2027-franges.webp") 0 0/100% auto repeat-y}
+ .trame-2027 .container{padding-left:var(--texte)}
+ .trame-2027 .section{background:none;border:0}
+ .trame-2027 .galon-2027{display:none}
+ .trame-2027 p{text-align:left;text-align-last:auto;hyphens:none;-webkit-hyphens:none}
+
+ .trame-2027 .hero__media{margin-left:var(--tissu);aspect-ratio:auto;height:clamp(210px,60vw,340px)}
+ .hero--teaser h1.hero-theme{font-size:clamp(46px,15.4vw,92px)}
+ .trame-2027 .hero-theme__lead{font-size:clamp(15px,4.7vw,24px);line-height:1.45}
+ .hero-theme__lead em{display:block}
+ .trame-2027 .countdown{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 0;max-width:300px}
+ .trame-2027 .countdown__intro{grid-column:1/-1}
+ .trame-2027 .countdown__unit{flex-direction:column;align-items:flex-start;gap:4px}
+ .trame-2027 .countdown__unit+.countdown__unit{padding-left:12px}
+
+ .trame-2027 .announce__num{width:88px;font-size:44px;margin-bottom:10px}
+ .trame-2027 .announce .btn{align-items:center}
+ .trame-2027 .hero .eyebrow{font-size:clamp(11.5px,3.35vw,15px)}
+
+ .theme-2027{--tissu:inherit;z-index:2;padding:24px 0 150px}
+ .theme-2027__inner{text-align:left}
+ .theme-2027 h2{font-size:clamp(32px,9.6vw,56px)}
+ .tissu-2027{position:absolute;inset:0;height:auto;margin:0;background:none}
+ .tissu-2027::after{display:none}
+ .tissu-2027__fil{width:2550px;height:117px}
+
+ /* galon en tête du pied de page, sur toutes les pages */
+ .site-footer{border-top:0;padding-top:0}
+ .site-footer::before{content:"";display:block;height:57px;margin-bottom:48px;background:url("../img/tissage-2027-galon.webp") center/auto 100% repeat-x}
+ /* colonnes étroites : pas de mots étirés */
+ .card p,.speaker p,.edition p{text-align:left;hyphens:none;-webkit-hyphens:none}
+}
