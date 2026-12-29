@@ -774,3 +774,8 @@ main p:has(> strong:only-child){text-align:inherit}
 /* le galon reste visible en bas du premier écran */
 @media (min-width:701px){.hero--teaser{min-height:calc(100svh - var(--header-h) - 76px)}}
 @media (max-width:700px){.galon-2027{height:57px}}
+
+/* Billetterie : date, lieu et tarif centrés, sans mots étirés ni coupés */
+.ticket-facts p{text-align:center;text-wrap:balance;hyphens:none;-webkit-hyphens:none}
+/* La photo d'ouverture, zoomée au chargement, ne déborde plus sous le titre */
+.hero__media{overflow:hidden}
