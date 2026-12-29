@@ -812,6 +812,7 @@ main p:has(> strong:only-child){text-align:inherit}
 
  .theme-2027{--tissu:inherit;z-index:2;padding:24px 0 150px}
  .theme-2027__inner{text-align:left}
+ .trame-2027 .theme-2027 p{font-size:16px;letter-spacing:-.01em;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
  .theme-2027 h2{font-size:clamp(32px,9.6vw,56px)}
  .tissu-2027{position:absolute;inset:0;height:auto;margin:0;background:none}
  .tissu-2027::after{display:none}
