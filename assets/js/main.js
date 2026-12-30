@@ -155,4 +155,54 @@
       window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   }
+
+  /* ----- La boîte à héritages : envoie la phrase vers le Google Forms de l'équipe -----
+     Les identifiants du formulaire se règlent dans boite-a-heritages.html (data-envoi et data-champ).
+     Tant qu'ils sont vides, rien n'est envoyé et la page annonce l'ouverture prochaine.
+     Google ne laisse pas lire sa réponse : seule une panne de réseau est détectée ici.
+     Faire un essai réel à chaque changement d'identifiant. */
+  var boite = document.querySelector("#boite-form");
+  if (boite) {
+    var phrase = boite.querySelector("textarea");
+    var compte = boite.querySelector("[data-compte]");
+    var erreur = boite.querySelector(".boite__erreur");
+    var envoyer = boite.querySelector("button");
+    var compter = function () { compte.textContent = phrase.value.length + " / " + phrase.maxLength; };
+    var prevenir = function (texte) { erreur.textContent = texte; erreur.hidden = !texte; };
+    phrase.addEventListener("input", function () { compter(); phrase.setCustomValidity(""); });
+    compter();
+    boite.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      prevenir("");
+      var texte = phrase.value.replace(/\s+/g, " ").trim();
+      if (!texte) {
+        phrase.setCustomValidity("Écrivez votre phrase avant de l'envoyer.");
+        phrase.reportValidity();
+        return;
+      }
+      var url = boite.getAttribute("data-envoi");
+      var champ = boite.getAttribute("data-champ");
+      if (!url || !champ) {
+        prevenir("La boîte n'est pas encore ouverte. Votre phrase n'a pas été envoyée : revenez bientôt.");
+        return;
+      }
+      var donnees = new URLSearchParams();
+      donnees.append(champ, texte);
+      envoyer.disabled = true;
+      envoyer.textContent = "Envoi en cours…";
+      fetch(url, { method: "POST", mode: "no-cors", body: donnees }).then(function () {
+        var merci = document.querySelector(".boite__merci");
+        var image = document.querySelector(".boite__image");
+        boite.hidden = true;
+        merci.hidden = false;
+        merci.focus({ preventScroll: true });
+        image.scrollIntoView({ block: "start" });
+        image.classList.add("est-deposee");
+      }).catch(function () {
+        envoyer.disabled = false;
+        envoyer.textContent = "Déposer ma phrase";
+        prevenir("L'envoi n'a pas abouti. Vérifiez votre connexion, puis réessayez : votre phrase est toujours là.");
+      });
+    });
+  }
 })();
