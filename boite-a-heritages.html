@@ -42,14 +42,12 @@
 
   <main id="contenu">
     <!--
-      LA BOÎTE À HÉRITAGES : RELIER LE FORMULAIRE
-      1. Dans Google Forms, créez un formulaire avec une seule question « Paragraphe » : « Qu'avez-vous reçu ? ».
-         Ne collectez pas les adresses e-mail et n'exigez pas de connexion à un compte Google.
-      2. data-envoi : l'adresse du formulaire, terminée par /formResponse à la place de /viewform.
-      3. data-champ : l'identifiant de la question, de la forme entry.123456789
-         (menu ⋮ du formulaire, « Obtenir le lien prérempli »).
-      4. Faites un essai et vérifiez que la phrase arrive bien dans les réponses.
-      Tant que ces deux valeurs sont vides, la page n'envoie rien.
+      LA BOÎTE À HÉRITAGES : LE FORMULAIRE
+      Les phrases arrivent dans le Google Forms « La boîte à héritages » du compte TEDxSandervalia.
+      data-envoi : l'adresse du formulaire, terminée par /formResponse à la place de /viewform.
+      data-champ : l'identifiant de la question, de la forme entry.123456789.
+      Si le formulaire change, mettez à jour ces deux valeurs, puis faites un envoi réel et vérifiez
+      que la phrase arrive dans les réponses. Pour fermer la boîte, videz-les : la page n'enverra plus rien.
     -->
     <section class="section boite">
       <div class="container">
@@ -62,7 +60,7 @@
               <div class="boite__fente"><img class="boite__carte" src="assets/img/boite-2027-carte.webp" alt="" width="760" height="760"></div>
             </div>
           <div>
-            <form class="form boite__form" id="boite-form" data-envoi="" data-champ="">
+            <form class="form boite__form" id="boite-form" data-envoi="https://docs.google.com/forms/d/e/1FAIpQLScPUj-dqislSClVZhOo0WwrEffyIehOkKzhtiz_V3ZYwAMEUQ/formResponse" data-champ="entry.1765474075">
               <div>
                 <label class="boite__question" for="phrase">Votre phrase</label>
                 <textarea class="boite__papier" id="phrase" name="phrase" required maxlength="200" placeholder="J'ai reçu…" aria-describedby="phrase-note"></textarea>
